@@ -1,165 +1,79 @@
 <!DOCTYPE html>
 <html lang="az">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Məlumatların Sinxronlaşdırılması</title>
-		<link rel="stylesheet" href="style.css">
-	</head>
-	<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məlumatların Sinxronlaşdırılması</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-		<div style="display: flex; align-items: flex-start; gap: 20px;">
-			<aside style="width: 140px; background: #fff; border: 1px solid #dcdcdc; border-radius: 6px; padding: 14px; text-align: center; flex-shrink: 0;">
-				<img src="logo.png" alt="Logo" style="width: 90px; height: 90px; object-fit: contain; display: block; margin: 0 auto 8px;">
-				<div style="font-size: 13px; font-weight: 600;">SyncLab</div>
-			</aside>
+    <header class="top-bar header-big-logo">
+        <div class="brand-box">
+            <img src="logo.png" alt="Logo" class="big-logo">
+            <div>
+                <h1>Məlumat Sinxronlaşdırılması Sistemi</h1>
+            </div>
+        </div>
+        <div class="controls">
+            <span id="netStatus" class="badge online">Onlayn</span>
+            <button id="toggleNetBtn" class="btn btn-secondary">Əlaqəni kəs</button>
+            <button id="syncBtn" class="btn btn-primary">Sinxronlaşdır</button>
+        </div>
+    </header>
 
-			<div style="flex: 1; min-width: 0;">
-				<header class="top-bar" style="flex-direction: column; align-items: flex-start; gap: 12px;">
-					<div style="display: flex; align-items: center; gap: 16px;">
-						<img src="logo.png" alt="Logo" style="width: 84px; height: 84px; object-fit: contain;">
-						<div>
-							<h1>Məlumat Sinxronlaşdırılması Sistemi</h1>
-							<p class="subtitle">Mövzu 20: İki sistem arasında verilənlərin uyğunlaşdırılması prototipi</p>
-						</div>
-					</div>
-					<div class="controls">
-						<span id="netStatus" class="badge online">Onlayn</span>
-						<button id="toggleNetBtn" class="btn btn-secondary">Əlaqəni kəs</button>
-						<button id="syncBtn" class="btn btn-primary">Sinxronlaşdır</button>
-					</div>
-				</header>
-			</div>
-		</div>
+    <main class="grid">
+        <section class="card">
+            <div class="card-header">
+                <h2>Cihaz A (Lokal Terminal)</h2>
+                <span class="device-tag">Client-01</span>
+            </div>
+            <div class="form-row">
+                <input type="text" id="inputA" placeholder="Yeni məlumat daxil edin...">
+                <button id="addBtnA" class="btn btn-primary">Əlavə et</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Məlumat</th>
+                        <th>Vaxt</th>
+                        <th>Vəziyyət</th>
+                    </tr>
+                </thead>
+                <tbody id="tableA"></tbody>
+            </table>
+        </section>
 
-		<main class="grid">
-			<section class="card">
-				<div class="card-header">
-					<h2>Cihaz A (Lokal Terminal)</h2>
-					<span class="device-tag">Client-01</span>
-				</div>
-				<div class="form-row">
-					<input type="text" id="inputA" placeholder="Yeni məlumat daxil edin...">
-					<button id="addBtnA" class="btn btn-primary">Əlavə et</button>
-				</div>
-				<table>
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Məlumat</th>
-							<th>Vaxt</th>
-							<th>Vəziyyət</th>
-						</tr>
-					</thead>
-					<tbody id="tableA"></tbody>
-				</table>
-			</section>
+        <section class="card">
+            <div class="card-header">
+                <h2>Cihaz B (Mərkəzi Baza)</h2>
+                <span class="device-tag">Server-Main</span>
+            </div>
+            <div class="form-row">
+                <input type="text" id="inputB" placeholder="Server qeydi daxil edin...">
+                <button id="addBtnB" class="btn btn-primary">Əlavə et</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Məlumat</th>
+                        <th>Vaxt</th>
+                        <th>Vəziyyət</th>
+                    </tr>
+                </thead>
+                <tbody id="tableB"></tbody>
+            </table>
+        </section>
+    </main>
 
-			<section class="card">
-				<div class="card-header">
-					<h2>Cihaz B (Mərkəzi Baza)</h2>
-					<span class="device-tag">Server-Main</span>
-				</div>
-				<div class="form-row">
-					<input type="text" id="inputB" placeholder="Server qeydi daxil edin...">
-					<button id="addBtnB" class="btn btn-primary">Əlavə et</button>
-				</div>
-				<table>
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Məlumat</th>
-							<th>Vaxt</th>
-							<th>Vəziyyət</th>
-						</tr>
-					</thead>
-					<tbody id="tableB"></tbody>
-				</table>
-			</section>
-		</main>
+    <section class="log-section">
+        <h3>Sinxronlaşma Jurnalı</h3>
+        <div id="logBox" class="log-box"></div>
+    </section>
 
-		<section class="log-section">
-			<h3>Sinxronlaşma Jurnalı (Logs)</h3>
-			<div id="logBox" class="log-box"></div>
-		</section>
-
-		<script src="isinmentiqi.js"></script>
-	</body>
-</html><!DOCTYPE html>
-<html lang="az">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Məlumatların Sinxronlaşdırılması</title>
-		<link rel="stylesheet" href="style.css">
-	</head>
-	<body>
-
-		<header class="top-bar">
-			<div style="display: flex; align-items: center; gap: 10px;">
-				<img src="SHLogo.png" alt="Logo" style="width: 32px; height: 32px; object-fit: contain;">
-				<div>
-					<h1>Məlumat Sinxronlaşdırılması Sistemi</h1>
-				</div>
-			</div>
-			<div class="controls">
-				<span id="netStatus" class="badge online">Onlayn</span>
-				<button id="toggleNetBtn" class="btn btn-secondary">Əlaqəni kəs</button>
-				<button id="syncBtn" class="btn btn-primary">Sinxronlaşdır</button>
-			</div>
-		</header>
-
-		<main class="grid">
-			<section class="card">
-				<div class="card-header">
-					<h2>Cihaz A (Lokal Terminal)</h2>
-					<span class="device-tag">Client-01</span>
-				</div>
-				<div class="form-row">
-					<input type="text" id="inputA" placeholder="Yeni məlumat daxil edin...">
-					<button id="addBtnA" class="btn btn-primary">Əlavə et</button>
-				</div>
-				<table>
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Məlumat</th>
-							<th>Vaxt</th>
-							<th>Vəziyyət</th>
-						</tr>
-					</thead>
-					<tbody id="tableA"></tbody>
-				</table>
-			</section>
-
-			<section class="card">
-				<div class="card-header">
-					<h2>Cihaz B (Mərkəzi Baza)</h2>
-					<span class="device-tag">Server-Main</span>
-				</div>
-				<div class="form-row">
-					<input type="text" id="inputB" placeholder="Server qeydi daxil edin...">
-					<button id="addBtnB" class="btn btn-primary">Əlavə et</button>
-				</div>
-				<table>
-					<thead>
-						<tr>
-							<th>ID</th>
-							<th>Məlumat</th>
-							<th>Vaxt</th>
-							<th>Vəziyyət</th>
-						</tr>
-					</thead>
-					<tbody id="tableB"></tbody>
-				</table>
-			</section>
-		</main>
-
-		<section class="log-section">
-			<h3>Sinxronlaşma Jurnalı (Logs)</h3>
-			<div id="logBox" class="log-box"></div>
-		</section>
-
-		<script src="isinmentiqi.js"></script>
-	</body>
+    <script src="app.js"></script>
+</body>
 </html>
