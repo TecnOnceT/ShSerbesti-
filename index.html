@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="az">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Məlumatların Sinxronlaşdırılması</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<header class="top-bar">
+			<div>
+				<h1>Məlumat Sinxronlaşdırılması Sistemi</h1>
+			</div>
+			<div class="controls">
+				<span id="netStatus" class="badge online">Onlayn</span>
+				<button id="toggleNetBtn" class="btn btn-secondary">Əlaqəni kəs</button>
+				<button id="syncBtn" class="btn btn-primary">Sinxronlaşdır</button>
+			</div>
+		</header>
+
+		<main class="grid">
+			<section class="card">
+				<div class="card-header">
+					<h2>Cihaz A (Lokal Terminal)</h2>
+					<span class="device-tag">Client-01</span>
+				</div>
+				<div class="form-row">
+					<input type="text" id="inputA" placeholder="Yeni məlumat daxil edin...">
+					<button id="addBtnA" class="btn btn-primary">Əlavə et</button>
+				</div>
+				<table>
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Məlumat</th>
+							<th>Vaxt</th>
+							<th>Vəziyyət</th>
+						</tr>
+					</thead>
+					<tbody id="tableA"></tbody>
+				</table>
+			</section>
+
+			<section class="card">
+				<div class="card-header">
+					<h2>Cihaz B (Mərkəzi Baza)</h2>
+					<span class="device-tag">Server-Main</span>
+				</div>
+				<div class="form-row">
+					<input type="text" id="inputB" placeholder="Server qeydi daxil edin...">
+					<button id="addBtnB" class="btn btn-primary">Əlavə et</button>
+				</div>
+				<table>
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Məlumat</th>
+							<th>Vaxt</th>
+							<th>Vəziyyət</th>
+						</tr>
+					</thead>
+					<tbody id="tableB"></tbody>
+				</table>
+			</section>
+		</main>
+
+		<section class="log-section">
+			<h3>Sinxronlaşma Jurnalı (Logs)</h3>
+			<div id="logBox" class="log-box"></div>
+		</section>
+
+		<script src="isinmentiqi.js"></script>
+	</body>
+</html>
