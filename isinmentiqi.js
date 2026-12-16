@@ -108,8 +108,8 @@ function sinxronla() {
     }
 
     let deyisenSayi = 0;
-    let aDanB ye = false;
-    let bDanA ya = false;
+    let aDanB = false;
+    let bDanA = false;
 
     for (const a of bazaA) {
         const varMi = bazaB.some(b => b.id === a.id);
@@ -117,7 +117,7 @@ function sinxronla() {
         if (!varMi) {
             bazaB.push({ id: a.id, metn: a.metn, vaxt: a.vaxt, sinxron: true });
             deyisenSayi++;
-            aDanB ye = true;
+            aDanB = true;
         }
     }
 
@@ -127,7 +127,7 @@ function sinxronla() {
         if (!varMi) {
             bazaA.push({ id: b.id, metn: b.metn, vaxt: b.vaxt, sinxron: true });
             deyisenSayi++;
-            bDanA ya = true;
+            bDanA = true;
         }
     }
 
@@ -135,8 +135,8 @@ function sinxronla() {
     bazaB.sort((x, y) => x.id - y.id);
 
     if (deyisenSayi > 0) {
-        if (aDanB ye && !bDanA ya) telefonUcur("right", "Paketlər A-dan B-yə uçur...");
-        else if (bDanA ya && !aDanB ye) telefonUcur("left", "Paketlər B-dən A-ya uçur...");
+        if (aDanB && !bDanA) telefonUcur("right", "Paketlər A-dan B-yə uçur...");
+        else if (bDanA && !aDanB) telefonUcur("left", "Paketlər B-dən A-ya uçur...");
         else telefonUcur("right", "İkitərəfli sinxron gedir...");
 
         kartlariParlat();
